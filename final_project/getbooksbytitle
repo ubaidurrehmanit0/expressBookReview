@@ -1,0 +1,29 @@
+TASK 5 — GET BOOKS BY TITLE
+Evidence file: getbooksbytitle
+
+Repository:
+https://github.com/ubaidurrehmanit0/expressBookReview
+
+Endpoint:
+GET http://localhost:5000/title/:title
+
+cURL command:
+curl -i "http://localhost:5000/title/Things%20Fall%20Apart"
+
+Expected JSON output (derived from final_project/router/booksdb.js):
+[
+  {
+    "author": "Chinua Achebe",
+    "title": "Things Fall Apart",
+    "reviews": {}
+  }
+]
+
+Implementation:
+The endpoint performs an exact title match, ignoring letter case, and returns matching book records as a JSON array with HTTP 200.
+
+Source code:
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/router/general.js
+
+Verification:
+The route has been committed to GitHub. The JSON above is expected output based on the repository database, not a live cURL capture. Run the server from final_project and execute the command to capture the actual response.

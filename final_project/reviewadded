@@ -1,0 +1,50 @@
+TASK — ADD OR MODIFY A BOOK REVIEW
+Evidence file: reviewadded
+
+Repository:
+https://github.com/ubaidurrehmanit0/expressBookReview
+
+Run these commands in the same server process. User accounts and book reviews are stored in memory.
+
+1. Register a user (skip if this user is already registered in the current server process):
+curl -i -X POST "http://localhost:5000/register" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"newuser","password":"pass123"}'
+
+2. Log in and copy the token from the JSON response:
+curl -i -X POST "http://localhost:5000/customer/login" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"newuser","password":"pass123"}'
+
+3. Add or modify the review for ISBN 1. Replace YOUR_JWT_TOKEN with the token returned by login:
+curl -i -X PUT "http://localhost:5000/customer/auth/review/1" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{"review":"An excellent and thought-provoking novel."}'
+
+Expected response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "message": "Review added successfully.",
+  "reviews": {
+    "newuser": "An excellent and thought-provoking novel."
+  }
+}
+
+Sending another PUT request for ISBN 1 as the same user updates that user's existing review instead of creating a second entry.
+
+Implementation:
+- JWT middleware verifies the bearer token on /customer/auth/*.
+- The authenticated username is read from the verified token.
+- The route checks that the ISBN exists and the review is a non-empty string.
+- The review is stored under the authenticated username in the selected book's reviews object.
+- Missing/invalid tokens return HTTP 401; unknown ISBN returns HTTP 404; an empty review returns HTTP 400.
+
+Source files:
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/index.js
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/router/auth_users.js
+
+Verification note:
+The code and this evidence file are committed to GitHub. The response shown is expected output based on the implementation, not a live cURL capture. The users and reviews are in-memory data and reset when the server restarts.

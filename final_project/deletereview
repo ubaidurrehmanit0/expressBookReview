@@ -1,0 +1,49 @@
+TASK — DELETE A BOOK REVIEW
+Evidence file: deletereview
+
+Repository:
+https://github.com/ubaidurrehmanit0/expressBookReview
+
+Run these commands in the same server process. Users and reviews are stored in memory.
+
+1. Register a user if not already registered:
+curl -i -X POST "http://localhost:5000/register" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"newuser","password":"pass123"}'
+
+2. Log in and copy the JWT token:
+curl -i -X POST "http://localhost:5000/customer/login" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"newuser","password":"pass123"}'
+
+3. Add a review first if the user does not already have one:
+curl -i -X PUT "http://localhost:5000/customer/auth/review/1" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{"review":"An excellent and thought-provoking novel."}'
+
+4. Delete that user's review:
+curl -i -X DELETE "http://localhost:5000/customer/auth/review/1" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+
+Expected response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "message": "Review deleted successfully.",
+  "reviews": {}
+}
+
+Implementation:
+- DELETE /customer/auth/review/:isbn is protected by the JWT middleware in index.js.
+- The route removes only the review belonging to the authenticated username.
+- HTTP 404 is returned if the ISBN does not exist or that user has no review for the book.
+- HTTP 401 is returned if authentication is missing or invalid.
+
+Source files:
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/router/auth_users.js
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/index.js
+
+Verification note:
+The endpoint and evidence file are committed to GitHub. The response shown is expected output from the code and initial database state; it has not been captured from a live cURL execution. Run the add-review command before the delete command, using the same valid JWT, to reproduce the successful deletion response.

@@ -1,0 +1,29 @@
+TASK — GET INITIAL BOOK REVIEW
+Evidence file: getbookreview
+
+Repository:
+https://github.com/ubaidurrehmanit0/expressBookReview
+
+Endpoint:
+GET http://localhost:5000/review/:isbn
+
+cURL command:
+curl -i "http://localhost:5000/review/1"
+
+Expected output:
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{}
+
+Explanation:
+ISBN 1 identifies "Things Fall Apart" by Chinua Achebe. In the starter books database, its reviews property is initially an empty object, so the initial review lookup returns {}.
+
+Implementation:
+The route reads the ISBN from the URL, returns HTTP 404 with {"message":"Book not found"} for an unknown ISBN, and returns the selected book's reviews object with HTTP 200 when the ISBN exists.
+
+Source code:
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/router/general.js
+
+Verification note:
+The route and this evidence file are committed to GitHub. The response shown above is expected output derived from booksdb.js; it has not been captured from a live Express server using cURL.

@@ -1,0 +1,30 @@
+TASK — USER REGISTRATION
+Evidence file: register
+
+Repository:
+https://github.com/ubaidurrehmanit0/expressBookReview
+
+cURL command:
+curl -i -X POST "http://localhost:5000/register" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"newuser","password":"pass123"}'
+
+Expected response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "message": "User successfully registered. Now you can login."
+}
+
+Implementation:
+POST /register validates that username and password are present, checks whether the username already exists using isValid(), adds a new user to the in-memory users array, and returns HTTP 200 with a success message.
+
+Duplicate usernames return HTTP 409. Missing username or password returns HTTP 400.
+
+Source files:
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/router/general.js
+https://github.com/ubaidurrehmanit0/expressBookReview/blob/main/final_project/router/auth_users.js
+
+Verification note:
+The implementation and evidence file are committed to GitHub. The response above is the expected response for a fresh username; it is not a live cURL capture. User registrations are stored in memory and will reset when the server process restarts.
